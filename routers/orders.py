@@ -88,7 +88,7 @@ async def analyze_order(request: PromptRequest):
     except json.JSONDecodeError:
         raise HTTPException(status_code=500, detail=f"La respuesta de la IA no pudo ser parseada como JSON: {response_text}")
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error al contactar a Google AI: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error al contactar al proveedor de IA: {str(e)}")
 
 
 @router.post("/classify-order-intent")
@@ -137,4 +137,4 @@ async def classify_order_intent(request: PromptRequest):
     except json.JSONDecodeError:
         raise HTTPException(status_code=500, detail=f"La respuesta de la IA no pudo ser parseada como JSON: {response_text}")
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error al contactar a Google AI: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error al contactar al proveedor de IA: {str(e)}")

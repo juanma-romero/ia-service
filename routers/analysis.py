@@ -12,8 +12,9 @@ class PromptRequest(BaseModel):
 @router.post("/analyze-conversation")
 async def analyze_conversation(request: PromptRequest):
     """
-    Recibe un historial de conversación, lo analiza con Gemini
-    y devuelve el estado y un resumen en formato JSON.
+    Recibe un historial de conversación, lo analiza con el proveedor de IA
+    configurado (Groq → fallback OpenRouter) y devuelve el estado y un
+    resumen en formato JSON.
     """
     system_prompt = f"""
     Eres un asistente experto para "Voraz", un negocio de bocaditos (finger-food) y empanadas.
@@ -55,4 +56,4 @@ async def analyze_conversation(request: PromptRequest):
     except json.JSONDecodeError as e:
         raise HTTPException(status_code=500, detail=f"La respuesta de la IA no pudo ser parseada como JSON: {response_text}")
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error al contactar a Google AI: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error al contactar al proveedor de IA: {str(e)}")
